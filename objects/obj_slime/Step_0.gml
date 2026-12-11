@@ -1,2 +1,0 @@
-recebe_dano();
-morte();

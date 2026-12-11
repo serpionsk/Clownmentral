@@ -11,4 +11,22 @@ global.dinheiro = 0;
 //click, dog, cat, hp e dinheiro
 global.upgrades = [1, 1, 1, 1, 1];
 
+//debug
+global.debug = false;
 
+function info_inimigos() // função que dá ao inimigo as informações de quem ele é ao spawnar
+{
+    //info de cada monstro
+    inimigo_info = [
+        
+        //exemplo de uso:
+        //[sprite, quantia de passos, hp, dmg, quantas moedas, valor da moeda, tempo para andar em segundos]
+        
+        //slime
+        [spr_slime, 32, 10, 1, 1, 1, 1],
+        
+        //morcego
+        [spr_morcego, 100, 15, 1, 4, 1, 2]
+        
+    ]
+}

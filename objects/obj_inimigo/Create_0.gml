@@ -1,0 +1,80 @@
+#region Variaveis que controlam status e aparencia dos inimigos
+
+info_inimigos();
+//diz qual é o inimigo com base no array do info inimigos
+//recebe o array do inimigo certo de acordo com a variavel que pega o array
+detalhes = inimigo_info[num_inimigo];
+//variaveis de cada monstro de acordo com a array correspondente
+Hp_max = detalhes[2];
+Hp_atual = Hp_max;
+passos = detalhes[1];
+dano = detalhes[3];
+qtd_moedas = detalhes[4];
+valor_moedas = detalhes[5];
+sprite_index = detalhes[0]
+
+//contador de caminhada
+tempo_random = random_range(detalhes[6]*1, detalhes[6]*0.8);
+tempo_anda = game_get_speed(gamespeed_fps) * tempo_random;
+tempo_anda_atual = tempo_anda;
+
+//variavel para andar suavemente
+targetY = y;
+andando = false;
+
+#endregion
+
+function anda_ataca ()
+{
+    if (!andando)
+    {
+        tempo_anda_atual--;
+        if(tempo_anda_atual <=0)
+        {
+            targetY = y + passos;
+            andando = true;
+        }
+    }
+    else 
+    {
+    	y = lerp(y, targetY, 0.1);
+        if(abs(targetY - y) < 1)
+        {
+            y = targetY;
+            andando = false;
+            tempo_anda_atual = tempo_anda;
+        }
+    }
+    if (y >= 300)
+    {
+        y = ystart;
+        targetY = ystart;
+        if(object_exists(obj_player))
+        {
+            obj_player.Hp_atual -= dano;
+        }
+    }
+}
+
+
+//function de dano
+function recebe_dano()
+{
+    if ((mouse_check_button_pressed(mb_left) && position_meeting(mouse_x, mouse_y, id)))
+    {
+        Hp_atual -= global.upgrades[0];
+    }
+}
+//function morte
+function morte()
+{
+    if (Hp_atual <= 0)
+    {
+        dir = random_range(0, 359);
+
+        var _xx = lengthdir_x(15, dir);
+        var _yy = lengthdir_y(15, dir);
+        instance_create_depth(x+_xx, y+_yy, depth, obj_moeda);
+        instance_destroy();
+    }
+}

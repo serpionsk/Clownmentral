@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"som_gato_que_nao_sei_nome",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.63854873,
+  "exportDir":"",
+  "name":"som_gato_que_nao_sei_nome",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"som_gato_que_nao_sei_nome.wav",
+  "volume":1.0,
+}

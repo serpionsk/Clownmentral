@@ -10,8 +10,8 @@
   "name":"obj_menu_inicial",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"controladores",
+    "path":"folders/Objects/controladores.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -1,0 +1,1 @@
+draw_text(20, 20, string("Dinheiro: {0}",global.dinheiro));

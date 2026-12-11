@@ -10,7 +10,6 @@ function recebe_dano()
         Hp_atual -= global.upDamage;
     }
 }
-
 function morte()
 {
     if (Hp_atual <=0)

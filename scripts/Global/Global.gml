@@ -1,17 +1,14 @@
 //liberação de fases
-global.fase1 = 1;
-global.fase2 = 0;
-global.fase3 = 0;
-global.fase4 = 0;
+global.disponivel = [1, 0 , 0, 0]
+
+//rooms
+global.rooms = [rm_fase1, rm_fase2, noone, noone];
 
 //money global
 global.dinheiro = 0;
 
 //niveis de upgrade
-global.upDamage = 1;
-global.upDog = 1;
-global.upCat = 1;
-global.upHP = 2;
-global.upMoney = 1;
+//click, dog, cat, hp e dinheiro
+global.upgrades = [1, 1, 1, 1, 1];
 
 

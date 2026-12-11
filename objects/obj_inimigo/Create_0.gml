@@ -71,11 +71,12 @@ function morte()
     if (Hp_atual <= 0)
     {
         dir = random_range(0, 359);
-        dist = choose(-15, 15);
+        dis = 15
+        random_dis = choose(-dis, dis);
         
         //lenghtdir da moeda
-        var _xx = lengthdir_x(dist, dir);
-        var _yy = lengthdir_y(dist, dir);
+        var _xx = lengthdir_x(random_dis, dir);
+        var _yy = lengthdir_y(random_dis, dir);
         //instancia a moeda
         var _moeda = instance_create_depth(x, y, depth, obj_moeda);
         //dá os valores para as variaveis da moeda

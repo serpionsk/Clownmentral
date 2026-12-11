@@ -26,7 +26,22 @@ function info_inimigos() // função que dá ao inimigo as informações de quem
         [spr_slime, 32, 10, 1, 1, 1, 1],
         
         //morcego
-        [spr_morcego, 100, 15, 1, 4, 1, 2]
+        [spr_morcego, 30, 15, 1, 4, 1, 2],
         
+        //palhaco
+        [spr_mimico, 220, 200, 4, 5, 1, 10]
+    ]
+}
+
+function slots_spawn()
+{
+    slots_disponiveis = [
+    //slots:
+        [184, 120],
+        [384, 120],
+        [150, 80],
+        [500, 120],
+        [300, 100],
+        [600, 80],
     ]
 }

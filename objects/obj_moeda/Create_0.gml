@@ -4,6 +4,8 @@ lengY = noone;
 
 valor = 0;
 
+timing = game_get_speed(gamespeed_fps) * 2;
+
 move_moeda = function ()
 {
     x = lerp(x, lengX, 0.1);
@@ -11,7 +13,8 @@ move_moeda = function ()
 }
 pega_moeda = function ()
 {
-    if(position_meeting(mouse_x, mouse_y, id))
+    timing--;
+    if(timing <= 0)
     {
         image_alpha -= 0.1;
         if(image_alpha <= 0.1)

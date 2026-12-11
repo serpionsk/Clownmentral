@@ -1,4 +1,5 @@
 draw_set_font(fnt_menu);
+//coloca outline no texto
 font_enable_effects(fnt_menu, true, {
     outlineEnable: true,
     outlineDistance: 4,

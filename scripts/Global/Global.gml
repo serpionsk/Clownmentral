@@ -8,8 +8,10 @@ global.fase4 = 0;
 global.dinheiro = 0;
 
 //niveis de upgrade
-global.upDamage = 0;
-global.upDog = 0;
-global.upCat = 0;
-global.upHP = 0;
-global.upMoney = 0;
+global.upDamage = 1;
+global.upDog = 1;
+global.upCat = 1;
+global.upHP = 2;
+global.upMoney = 1;
+
+

@@ -47,7 +47,7 @@ function anda_ataca ()
     }
     if (y >= 300)
     {
-        y = ystart;
+        y = lerp(y, ystart, .5);
         targetY = ystart;
         if(object_exists(obj_player))
         {
@@ -71,10 +71,18 @@ function morte()
     if (Hp_atual <= 0)
     {
         dir = random_range(0, 359);
-
-        var _xx = lengthdir_x(15, dir);
-        var _yy = lengthdir_y(15, dir);
-        instance_create_depth(x+_xx, y+_yy, depth, obj_moeda);
+        dist = choose(-15, 15);
+        
+        //lenghtdir da moeda
+        var _xx = lengthdir_x(dist, dir);
+        var _yy = lengthdir_y(dist, dir);
+        //instancia a moeda
+        var _moeda = instance_create_depth(x, y, depth, obj_moeda);
+        //dá os valores para as variaveis da moeda
+        _moeda.lengX = x + _xx;
+        _moeda.lengY = y + _yy;
+        _moeda.valor = valor_moedas;
+        
         instance_destroy();
     }
 }

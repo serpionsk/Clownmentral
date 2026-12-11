@@ -1,4 +1,4 @@
-wave_state = 3;
+wave_state = 1;
 instance_inimigos = function (_x, _y)
 {
     var _spawn = instance_create_layer(_x, _y, "Instances", obj_inimigo);

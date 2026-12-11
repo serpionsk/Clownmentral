@@ -13,3 +13,5 @@ if (global.debug)
     draw_text(x, y-45, string("valor moeda: {0}", valor_moedas));
     draw_text(x, y-55, string("andar: {0}", tempo_anda));
 }
+draw_set_font(-1);
+draw_set_halign(-1);

@@ -9,10 +9,12 @@ function instancia_upgrade(_x, _y, _img_index = 0, _description = "Aumenta o dan
     _upgrade.image_index = _img_index;
     //descrição do item abaixo
     _upgrade.description_txt = _description;
-    //quantos upgrades tem comprados
-    _upgrade.qtd_upgrade = global.upgrades[_global_upgrade_name];
-    //qual o valor atual para comprar o upgrade
-    _upgrade.valor = _valor*global.upgrades[_global_upgrade_name];
+    //qual o valor base para comprar o upgrade
+    _upgrade.valor_base = _valor;
+    //indice para puxar pelo array
+    _upgrade.indice_upgrade = _global_upgrade_name;
+    //conta do valor com o global
+    _upgrade.valor = _valor * global.upgrades[_global_upgrade_name];
 }
 
 instancia_upgrade(150, 150, 0, "Aumenta o dano do clique", 10, 0);

@@ -6,7 +6,7 @@ draw_set_halign(fa_center);
 draw_set_font(fnt_preco);
 var _margem_preco = 20;
 draw_text_transformed(x, y + _margem_preco, string(valor), caixaX, caixaY, 0);
-draw_text_transformed(x + 25, y - 30, string(qtd_upgrade-1), caixaX, caixaY, 0);
+draw_text_transformed(x + 25, y - 30, string(global.upgrades[indice_upgrade]-1), caixaX, caixaY, 0);
 draw_set_font(-1);
 draw_set_halign(0);
 

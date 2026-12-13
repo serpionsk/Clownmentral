@@ -1,4 +1,4 @@
-wave_state = 7;
+wave_state = 5;
 slots_spawn();
 randomise();
 controla_avanco = function (_number_state = 1)

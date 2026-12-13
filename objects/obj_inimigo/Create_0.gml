@@ -1,20 +1,26 @@
 #region Variaveis que controlam status e aparencia dos inimigos
 
+//dados dos monstros
 info_inimigos();
 //diz qual é o inimigo com base no array do info inimigos
 //recebe o array do inimigo certo de acordo com a variavel que pega o array
 detalhes = inimigo_info[num_inimigo];
+
+
+//show_message(detalhes)
+
+
 //variaveis de cada monstro de acordo com a array correspondente
-Hp_max = detalhes[2];
+Hp_max = detalhes.hp;
 Hp_atual = Hp_max;
-passos = detalhes[1];
-dano = detalhes[3];
-qtd_moedas = detalhes[4];
-valor_moedas = detalhes[5];
-sprite_index = detalhes[0]
+passos = detalhes.passos;
+dano = detalhes.dmg;
+qtd_moedas = detalhes.qtd_moedas;
+valor_moedas = detalhes.valor_moeda;
+sprite_index = detalhes.sprite;
 
 //contador de caminhada
-tempo_random = random_range(detalhes[6]*1, detalhes[6]*0.8);
+tempo_random = random_range(detalhes.tempo_andar*1, detalhes.tempo_andar*0.8);
 tempo_anda = game_get_speed(gamespeed_fps) * tempo_random;
 tempo_anda_atual = tempo_anda;
 

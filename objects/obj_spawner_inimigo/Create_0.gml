@@ -1,5 +1,36 @@
-wave_state = 1;
+//puxa os slots de spawn
 slots_spawn();
+
+//estado do controla wave
+wave_state = 1;
+
+#region todas as waves das fases
+waves_por_fase =
+[
+    [// fase 1
+        [// wave 1
+            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 0 }
+        ],
+        
+        [//wave 2
+            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 0 },
+            { x: slots_disponiveis[1].x, y: slots_disponiveis[1].y, num: 0 },
+            { x: slots_disponiveis[2].x, y: slots_disponiveis[2].y, num: 0 }
+        ],
+        
+        [//wave 3
+            
+        ]
+    ]
+];
+
+#endregion
+//variaveis do cria wave
+waves = waves_por_fase[global.fase_atual];
+wave_i = 0;
+
+
+//avança no estado do controla wave
 controla_avanco = function (_number_state = 1)
 {
     if(instance_number(obj_inimigo) <= 0)
@@ -7,94 +38,57 @@ controla_avanco = function (_number_state = 1)
         wave_state = _number_state
     }
 }
-
-cria_inimigo = function (_x, _y, _num_inimigo)
+//instancia o inimigo
+instancia_inimigo = function (_x, _y, _num_inimigo)
 {
     instance_create_layer(_x, _y, "Instances", obj_inimigo, { num_inimigo: _num_inimigo });
 }
 
-waves_por_fase = 
-[
-    //fase 1
-    [
-        [
-            {Xpos : slots_disponiveis[0][0], y : slots_disponiveis[0][1], num : 0}    
-        ]
-    ]
-]
+cria_wave = function ()
+{
+    var _wave = waves[wave_i]
+    for (var i = 0; i < array_length(_wave); i++)
+    {
+        var _slot = _wave[i];
+        instancia_inimigo(_slot.x, _slot.y, _slot.num);
+    }
+    wave_i++;
+    wave_state += 1;
+}
 
-waves = waves_por_fase[global.fase_atual]
-wave_i = 0
+limpa_fase = function ()
+{
+    if (instance_number(obj_inimigo) <= 0)
+    {
+        if (instance_number(obj_moeda) >= 0 and wave_i >= array_length(waves)) instance_destroy(obj_moeda);
+        if (wave_i >= array_length(waves)) room_goto(rm_menu);
+        wave_state += 1;
+    }    
+}
+
+
 
 controla_wave = function ()
 {
     switch (wave_state)
     {
-        //spawna wave 1
-        case 1:
-        {
-            var _wave_atual = waves[wave_i][0];
-            var _slot = slots_disponiveis[_wave_atual];
-            cria_inimigo(_slot[0], _slot[1], 0)//slime
-            wave_state = 2 
-        }
-            break; 
-        //checa se a wave 1 está viva
-        case 2:
-            controla_avanco(3);
+        case 1: //spawna a wave 1
+            cria_wave();
             break;
-        //spawna wave2
-        case 3: 
-            var _num = 0
-            for (var i = 0; i < 3; i ++)
-            {
-                var _slot = slots_disponiveis[_num]
-                instance_create_layer(_slot[0], _slot[1], "Instances", obj_inimigo, { num_inimigo: 0 }); //slimes
-                _num ++;
-                if (i == 2)
-                {
-                    wave_state = 4;
-                }
-            }
+        case 2: //espera limpar a tela
+            limpa_fase();
             break;
-        //checa wave
+        case 3: //spawna a wave 2
+            cria_wave();
+            break;
         case 4:
-            controla_avanco(5);
+            limpa_fase();
             break;
         case 5:
-            var _num = 0
-            for(var i = 0; i < 3; i++)
-            {
-                var _slot = slots_disponiveis[_num]
-                instance_create_layer(_slot[0], _slot[1], "Instances", obj_inimigo, { num_inimigo: 0 }); //slimes
-                _num++;
-            }
-            for(var i = 0; i < 2; i++)
-            {
-                var _slot = slots_disponiveis[_num]
-                instance_create_layer(_slot[0], _slot[1], "Instances", obj_inimigo, { num_inimigo: 1 }); //bats
-                _num++;
-            }
-            wave_state = 6
+            cria_wave();
             break;
         case 6:
-            controla_avanco(7);
-            break;
-        case 7:
-            var _num = 0;
-            var _slot = slots_disponiveis[_num];
-            instance_create_layer(_slot[0], _slot[1], "Instances", obj_inimigo, { num_inimigo: 0 });
-            _num = 1;
-            _slot = slots_disponiveis[_num];
-            instance_create_layer(_slot[0], _slot[1], "Instances", obj_inimigo, { num_inimigo: 2 });
-            wave_state = 8;
-            break;
-        case 8:
-            if (instance_number(obj_inimigo) <= 0 and instance_number(obj_moeda) <= 0)
-            {
-                global.disponivel[1] = 1;
-                room_goto(rm_menu);
-            }
+            limpa_fase();
             break;
     }
 }

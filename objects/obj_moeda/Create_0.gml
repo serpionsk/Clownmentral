@@ -21,7 +21,6 @@ pega_moeda = function ()
         image_alpha -= 0.1;
         if(image_alpha <= 0.1)
         {
-            global.dinheiro += valor;
             instance_destroy();
         }
         

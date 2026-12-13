@@ -77,6 +77,7 @@ function morte()
         //lenghtdir da moeda
         var _xx = lengthdir_x(random_dis, dir);
         var _yy = lengthdir_y(random_dis, dir);
+        
         //instancia a moeda
         var _moeda = instance_create_depth(x, y, depth, obj_moeda);
         //dá os valores para as variaveis da moeda

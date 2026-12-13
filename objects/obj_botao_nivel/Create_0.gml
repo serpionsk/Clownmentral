@@ -24,6 +24,7 @@ animacao_botao = function ()
         {
             //image_xscale += 0.1;
             image_xscale = lerp(image_xscale, imageX*1.2, 0.1);
+            if (mouse_check_button_released(mb_left)) room_goto(rm_next);
         }
         image_yscale = image_xscale;
         image_xscale = clamp(image_xscale, 0, imageX*1.2);

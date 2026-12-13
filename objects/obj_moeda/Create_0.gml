@@ -2,8 +2,10 @@ image_speed = 0;
 lengX = noone;
 lengY = noone;
 
+//custo variavel
 valor = 0;
 
+//tempo para desaparecer
 timing = game_get_speed(gamespeed_fps) * 2;
 
 move_moeda = function ()

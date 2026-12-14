@@ -16,7 +16,7 @@ Hp_atual = Hp_max;
 passos = detalhes.passos;
 dano = detalhes.dmg;
 qtd_moedas = detalhes.qtd_moedas;
-valor_moedas = detalhes.valor_moeda;
+valor_moedas = detalhes.valor_moeda * global.upgrades[4];
 sprite_index = detalhes.sprite;
 
 //contador de caminhada
@@ -51,10 +51,10 @@ function anda_ataca ()
             tempo_anda_atual = tempo_anda;
         }
     }
-    if (y >= 300)
+    if (y >= 290)
     {
-        y = lerp(y, ystart, .5);
         targetY = ystart;
+        y = lerp(y, targetY, .5);
         if(object_exists(obj_player))
         {
             obj_player.Hp_atual -= dano;
@@ -77,7 +77,7 @@ function morte()
     if (Hp_atual <= 0)
     {
         dir = random_range(0, 359);
-        dis = 15
+        dis = 30;
         random_dis = choose(-dis, dis);
         
         //lenghtdir da moeda

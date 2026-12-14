@@ -16,9 +16,9 @@ move_moeda = function ()
 pega_moeda = function ()
 {
     timing--;
+    image_alpha-=0.01;
     if(timing <= 0 or position_meeting(mouse_x, mouse_y, id))
     {
-        image_alpha -= 0.1;
         if(image_alpha <= 0.1)
         {
             instance_destroy();

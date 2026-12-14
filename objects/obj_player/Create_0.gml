@@ -8,3 +8,17 @@ checa_derrota = function ()
         room_goto(rm_menu);
     }
 }
+
+ajudantes_spawn = function ()
+{
+    //spawna cachorro
+    if (global.upgrades[1] >= 2) 
+    {
+        instance_create_layer(x - 40, y - 30, layer, obj_cachorro);
+    }
+    //spawna gato
+    if (global.upgrades[2] >= 2) 
+    {
+        instance_create_layer(x + 40, y - 30, layer, obj_gato);
+    }
+}

@@ -24,7 +24,26 @@ animacao_botao = function ()
         {
             //image_xscale += 0.1;
             image_xscale = lerp(image_xscale, imageX*1.2, 0.1);
-            if (mouse_check_button_released(mb_left)) room_goto(rm_next);
+            if (mouse_check_button_released(mb_left))
+            {
+                room_goto(rm_next);
+                var _fase = rm_next
+                switch (_fase)
+                {
+                    case rm_fase1:
+                        global.fase_atual = 0;
+                        break;
+                    case rm_fase2:
+                        global.fase_atual = 1;
+                        break;
+                    case rm_fase3:
+                        global.fase_atual = 2;
+                        break;
+                    case rm_fase4:
+                        global.fase_atual = 3;
+                        break;
+                }
+            }
         }
         image_yscale = image_xscale;
         image_xscale = clamp(image_xscale, 0, imageX*1.2);

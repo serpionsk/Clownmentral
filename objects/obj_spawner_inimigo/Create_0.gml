@@ -4,62 +4,6 @@ slots_spawn();
 //estado do controla wave
 wave_state = 1;
 
-#region todas as waves das fases
-waves_por_fase =
-[
-    [// fase 1
-        [// wave 1
-            //slime 1x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 0 }
-        ],
-        
-        [//wave 2
-            //slimes 3x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 0 },
-            { x: slots_disponiveis[1].x, y: slots_disponiveis[1].y, num: 0 },
-            { x: slots_disponiveis[2].x, y: slots_disponiveis[2].y, num: 0 }
-        ],
-        
-        [//wave 3
-            //morcegos  2x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 1 },
-            { x: slots_disponiveis[3].x, y: slots_disponiveis[2].y, num: 1 },
-            //slimes  3x
-            { x: slots_disponiveis[1].x, y: slots_disponiveis[1].y, num: 0 },
-            { x: slots_disponiveis[2].x, y: slots_disponiveis[1].y, num: 0 },
-            { x: slots_disponiveis[4].x, y: slots_disponiveis[1].y, num: 0 },
-        ],
-        
-        [//wave 4
-            //mimico
-            { x: slots_disponiveis[3].x, y: slots_disponiveis[2].y, num: 2 },
-            //slime
-            { x: slots_disponiveis[2].x, y: slots_disponiveis[2].y, num: 0 }
-        ]
-    ],
-    
-    [// fase 2
-        [// wave 1
-            //slime 1x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 2 }
-        ],
-        [// wave 2
-            //slime 1x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 2 }
-        ],
-        [// wave 3
-            //slime 1x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 2 }
-        ],
-        [// wave 3
-            //slime 1x
-            { x: slots_disponiveis[0].x, y: slots_disponiveis[0].y, num: 2 }
-        ]
-    ]
-];
-
-#endregion
-
 //variaveis do cria wave
 waves = waves_por_fase[global.fase_atual];
 wave_i = 0;

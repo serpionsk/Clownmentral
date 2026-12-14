@@ -8,11 +8,11 @@ global.fase_atual = 0;
 global.rooms = [rm_fase1, rm_fase2, rm_fase3, rm_fase4];
 
 //money global
-global.dinheiro = 100;
+global.dinheiro = 0;
 
 //niveis de upgrade
 //click, dog, cat, hp e dinheiro
-global.upgrades = [ 1000, 1, 1, 1, 10 ];
+global.upgrades = [ 1, 1, 1, 1, 1];
 
 //debug
 global.debug = false;

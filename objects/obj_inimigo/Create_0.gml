@@ -30,7 +30,7 @@ andando = false;
 
 #endregion
 
-function anda_ataca ()
+anda_ataca = function()
 {
     if (!andando)
     {
@@ -64,7 +64,7 @@ function anda_ataca ()
 
 
 //function de dano
-function recebe_dano()
+recebe_dano = function()
 {
     if ((mouse_check_button_pressed(mb_left) && position_meeting(mouse_x, mouse_y, id)))
     {
@@ -72,7 +72,7 @@ function recebe_dano()
     }
 }
 //function morte
-function morte()
+morte = function()
 {
     if (Hp_atual <= 0)
     {

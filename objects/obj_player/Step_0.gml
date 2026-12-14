@@ -1,4 +1,5 @@
 checa_derrota();
+
 ajudantes_spawn();
 
 if (keyboard_check_pressed(vk_tab)) global.debug = !global.debug;

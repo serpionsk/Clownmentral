@@ -1,5 +1,8 @@
+inicia_efeito_dano();
 Hp_max = 10 * global.upgrades[3];
 Hp_atual = Hp_max;
+
+
 
 checa_derrota = function ()
 {
@@ -8,7 +11,6 @@ checa_derrota = function ()
         room_goto(rm_menu);
     }
 }
-
 ajudantes_spawn = function ()
 {
     //spawna cachorro
@@ -22,3 +24,5 @@ ajudantes_spawn = function ()
         instance_create_layer(x + 40, y - 30, layer, obj_gato);
     }
 }
+
+

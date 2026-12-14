@@ -91,7 +91,7 @@ function info_inimigos() //função que dá ao inimigo as informações de quem 
     //info de cada monstro
     inimigo_info = [
         //slime
-        {sprite: spr_slime, passos: 28, hp: 10, dmg: 1, qtd_moedas: 1, valor_moeda: 1, tempo_andar: 2},
+        {sprite: spr_slime, passos: 220, hp: 10, dmg: 1, qtd_moedas: 1, valor_moeda: 1, tempo_andar: 2},
         //morcego
         {sprite: spr_morcego, passos: 55, hp: 10, dmg: 1, qtd_moedas: 4, valor_moeda: 1, tempo_andar: 2.5},
         //mimico (boss)

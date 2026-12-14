@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_dmg_effect",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_dmg_effect",
+  "parent":{
+    "name":"DamageEffect",
+    "path":"folders/Efeitos/DamageEffect.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,7 +1,7 @@
 {
   "$GMShader":"",
-  "%Name":"sh_branco",
-  "name":"sh_branco",
+  "%Name":"sh_damage",
+  "name":"sh_damage",
   "parent":{
     "name":"Shaders",
     "path":"folders/Shaders.yy",

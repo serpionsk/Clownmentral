@@ -9,7 +9,6 @@ detalhes = inimigo_info[num_inimigo];
 
 //show_message(detalhes)
 
-
 //variaveis de cada monstro de acordo com a array correspondente
 Hp_max = detalhes.hp;
 Hp_atual = Hp_max;
@@ -29,6 +28,15 @@ targetY = y;
 andando = false;
 
 #endregion
+
+//variavel do efeito de dano no monstro
+inicia_efeito_dano(.8)
+inimigo_dmg_efeito = false;
+cor_dmg = #E63946
+
+//tamanho variavel para efeito de dano
+Xscale = image_xscale;
+
 
 anda_ataca = function()
 {
@@ -58,6 +66,8 @@ anda_ataca = function()
         if(object_exists(obj_player))
         {
             obj_player.Hp_atual -= dano;
+            obj_player.levei_dano = true;
+            screenshake(10);
         }
     }
 }
@@ -66,9 +76,24 @@ anda_ataca = function()
 //function de dano
 recebe_dano = function()
 {
+    image_xscale = lerp(image_xscale, Xscale, 0.1);
+    image_yscale = image_xscale;
     if ((mouse_check_button_pressed(mb_left) && position_meeting(mouse_x, mouse_y, id)))
     {
+        instance_create_layer(mouse_x, mouse_y, "Efeitos", obj_click_anim);
+        image_xscale = lerp(image_xscale, Xscale*1.6, 1.1);
         Hp_atual -= global.upgrades[0];
+        inimigo_dmg_efeito = true;
+    }
+    if (inimigo_dmg_efeito)
+    {
+        contador_efeito_dano();
+        inimigo_dmg_efeito = false;
+    }
+    if (global.dmg_gato)
+    {
+        Hp_atual -= 1 * (global.upgrades[1] - 1);
+        global.dmg_gato = false;
     }
 }
 //function morte

@@ -1,4 +1,5 @@
 draw_self();
+desenha_efeito_branco(sh_damage, cor_dmg, tempo_efeito_atual);
 
 
 draw_set_halign(fa_center);

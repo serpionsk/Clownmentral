@@ -22,6 +22,7 @@ animacao_botao = function ()
     {
         //image_xscale += 0.1;
         image_xscale = lerp(image_xscale, imageX*1.4, 0.1);
+        if (mouse_check_button(mb_left)) image_xscale = lerp(image_xscale, imageX*.5, 0.1);
         descricao_visivel = true;
     }
     else 

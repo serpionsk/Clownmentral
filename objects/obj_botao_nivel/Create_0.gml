@@ -1,6 +1,7 @@
 imageX = image_xscale;
 imageY = image_yscale;
 
+
 //velocidade de animação (deixar em zerokk)
 image_speed = 0;
 
@@ -24,10 +25,12 @@ animacao_botao = function ()
         {
             //image_xscale += 0.1;
             image_xscale = lerp(image_xscale, imageX*1.2, 0.1);
+            if (mouse_check_button(mb_left)) image_xscale = lerp(image_xscale, imageX*.5, 0.1);
             if (mouse_check_button_released(mb_left))
             {
                 room_goto(rm_next);
                 var _fase = rm_next
+                
                 switch (_fase)
                 {
                     case rm_fase1:

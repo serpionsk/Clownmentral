@@ -90,11 +90,6 @@ recebe_dano = function()
         contador_efeito_dano();
         inimigo_dmg_efeito = false;
     }
-    if (global.dmg_gato)
-    {
-        Hp_atual -= 1 * (global.upgrades[1] - 1);
-        global.dmg_gato = false;
-    }
 }
 //function morte
 morte = function()

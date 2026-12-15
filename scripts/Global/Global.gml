@@ -12,9 +12,7 @@ global.dinheiro = 0;
 
 //niveis de upgrade
 //click, dog, cat, hp e dinheiro
-global.upgrades = [ 1, 1, 2, 1, 1];
+global.upgrades = [ 100, 1, 1, 1, 1];
 
 //debug
 global.debug = false;
-
-global.dmg_gato = false;
